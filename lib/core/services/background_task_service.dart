@@ -2,7 +2,6 @@ import 'package:workmanager/workmanager.dart';
 import 'package:motivatinal_app/core/services/notification_service.dart';
 import 'package:motivatinal_app/core/services/hive_service.dart';
 import 'package:motivatinal_app/core/services/dynamic_motivation_service.dart';
-import 'package:motivatinal_app/features/goals/domain/goal.dart';
 
 /// Función callback que se ejecuta en background
 @pragma('vm:entry-point')
@@ -86,7 +85,7 @@ class BackgroundTaskService {
       checkGoalsTaskId,
       frequency: const Duration(minutes: 15),
       constraints: Constraints(
-        networkType: NetworkType.not_required,
+        networkType: NetworkType.notRequired,
         requiresBatteryNotLow: false,
         requiresCharging: false,
         requiresDeviceIdle: false,
