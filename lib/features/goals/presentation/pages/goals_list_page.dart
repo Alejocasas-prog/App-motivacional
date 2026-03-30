@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:motivatinal_app/common/widgets/goal_card.dart';
 import 'package:motivatinal_app/features/goals/domain/goal.dart';
@@ -99,7 +100,7 @@ class _GoalsListPageState extends State<GoalsListPage> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
-                              Icons.task_alt,
+                              CupertinoIcons.list_bullet,
                               size: 64,
                               color: Colors.grey[400],
                             ),
@@ -169,7 +170,7 @@ class _GoalsListPageState extends State<GoalsListPage> {
             context,
           ).push(MaterialPageRoute(builder: (context) => const AddGoalPage()));
         },
-        icon: const Icon(Icons.add),
+        icon: const Icon(CupertinoIcons.add),
         label: const Text('Nuevo Objetivo'),
       ),
     );

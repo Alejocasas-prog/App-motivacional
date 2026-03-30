@@ -24,7 +24,7 @@ class DynamicMotivationService {
         'Cada lección te fortalece',
         'Tu futuro yo estará agradecido',
         'Sigues construyendo excelencia',
-      ]
+      ],
     },
     GoalCategory.discipline: {
       'opening': [
@@ -44,7 +44,7 @@ class DynamicMotivationService {
         'Te estás transformando',
         'Esto construye tu carácter',
         'Cada acción importa',
-      ]
+      ],
     },
     GoalCategory.focus: {
       'opening': [
@@ -64,7 +64,7 @@ class DynamicMotivationService {
         'Tu trabajo es valioso',
         'Esto multiplica tu impacto',
         'Avanzas significativamente',
-      ]
+      ],
     },
     GoalCategory.success: {
       'opening': [
@@ -84,7 +84,7 @@ class DynamicMotivationService {
         'Las piezas encajan perfectamente',
         'Mereces esto y más',
         'Sigues en el camino correcto',
-      ]
+      ],
     },
     GoalCategory.health: {
       'opening': [
@@ -104,7 +104,7 @@ class DynamicMotivationService {
         'Inviertes en ti mismo',
         'La salud es la mejor riqueza',
         'Siéntete vivo y fuerte',
-      ]
+      ],
     },
     GoalCategory.personal: {
       'opening': [
@@ -124,7 +124,7 @@ class DynamicMotivationService {
         'Sigues evolucionando',
         'Eres más fuerte que ayer',
         'Tu jornada es fascinante',
-      ]
+      ],
     },
   };
 
@@ -133,9 +133,15 @@ class DynamicMotivationService {
     final templates = _templates[category];
     if (templates == null) return getDefaultMessage();
 
-    final opening = templates['opening']?[_random.nextInt(templates['opening']!.length)] ?? '';
-    final middle = templates['middle']?[_random.nextInt(templates['middle']!.length)] ?? '';
-    final closing = templates['closing']?[_random.nextInt(templates['closing']!.length)] ?? '';
+    final opening =
+        templates['opening']?[_random.nextInt(templates['opening']!.length)] ??
+        '';
+    final middle =
+        templates['middle']?[_random.nextInt(templates['middle']!.length)] ??
+        '';
+    final closing =
+        templates['closing']?[_random.nextInt(templates['closing']!.length)] ??
+        '';
 
     return '$opening con $middle. $closing.';
   }
@@ -174,16 +180,16 @@ class DynamicMotivationService {
             'Comienza de forma intencional',
           ]
         : hour < 18
-            ? [
-              'Tarde en marcha, sigue el ritmo',
-              'Aprovecha cada momento',
-              'Impulso creciente para hoy',
-            ]
-            : [
-              'Noche de reflexión y acción',
-              'Cierra fuerte, planifica mañana',
-              'Tu trabajo es valioso siempre',
-            ];
+        ? [
+            'Tarde en marcha, sigue el ritmo',
+            'Aprovecha cada momento',
+            'Impulso creciente para hoy',
+          ]
+        : [
+            'Noche de reflexión y acción',
+            'Cierra fuerte, planifica mañana',
+            'Tu trabajo es valioso siempre',
+          ];
 
     return greetings[_random.nextInt(greetings.length)];
   }

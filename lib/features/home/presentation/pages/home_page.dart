@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:motivatinal_app/common/widgets/goal_card.dart';
@@ -32,15 +33,12 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: Text(
           'Motivate',
-          style: GoogleFonts.poppins(
-            fontSize: 24,
-            fontWeight: FontWeight.w600,
-          ),
+          style: GoogleFonts.poppins(fontSize: 24, fontWeight: FontWeight.w600),
         ),
         elevation: 0,
         actions: [
           IconButton(
-            icon: const Icon(Icons.settings_outlined),
+            icon: const Icon(CupertinoIcons.settings),
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(builder: (context) => const SettingsPage()),
@@ -89,8 +87,9 @@ class _HomePageState extends State<HomePage> {
                             children: [
                               Text(
                                 'Today\'s Goals',
-                                style:
-                                    Theme.of(context).textTheme.headlineMedium,
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.headlineMedium,
                               ),
                               const SizedBox(height: 4),
                               Text(
@@ -104,8 +103,7 @@ class _HomePageState extends State<HomePage> {
                               onPressed: () {
                                 Navigator.of(context).push(
                                   MaterialPageRoute(
-                                    builder: (context) =>
-                                        const GoalsListPage(),
+                                    builder: (context) => const GoalsListPage(),
                                   ),
                                 );
                               },
@@ -127,51 +125,48 @@ class _HomePageState extends State<HomePage> {
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
                   sliver: SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-                        final goal = todayGoals[index];
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: GoalCard(
-                            goal: goal,
-                            onTap: () {},
-                            onComplete: () {
-                              goalsProvider.completeGoal(goal.id);
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Row(
-                                    children: [
-                                      const Icon(
-                                        Icons.check_circle,
-                                        color: Colors.white,
+                    delegate: SliverChildBuilderDelegate((context, index) {
+                      final goal = todayGoals[index];
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: GoalCard(
+                          goal: goal,
+                          onTap: () {},
+                          onComplete: () {
+                            goalsProvider.completeGoal(goal.id);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Row(
+                                  children: [
+                                    const Icon(
+                                        CupertinoIcons.check_mark,
+                                      color: Colors.white,
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Text(
+                                        'Great! ${goal.title} completed.',
                                       ),
-                                      const SizedBox(width: 12),
-                                      Expanded(
-                                        child: Text(
-                                          'Great! ${goal.title} completed.',
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  duration: const Duration(seconds: 2),
+                                    ),
+                                  ],
                                 ),
-                              );
-                            },
-                            onDelete: () {
-                              goalsProvider.deleteGoal(goal.id);
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text('Goal removed: ${goal.title}'),
-                                  duration: const Duration(seconds: 1),
-                                ),
-                              );
-                            },
-                            onEdit: () {},
-                          ),
-                        );
-                      },
-                      childCount: todayGoals.length,
-                    ),
+                                duration: const Duration(seconds: 2),
+                              ),
+                            );
+                          },
+                          onDelete: () {
+                            goalsProvider.deleteGoal(goal.id);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text('Goal removed: ${goal.title}'),
+                                duration: const Duration(seconds: 1),
+                              ),
+                            );
+                          },
+                          onEdit: () {},
+                        ),
+                      );
+                    }, childCount: todayGoals.length),
                   ),
                 )
               else
@@ -190,7 +185,7 @@ class _HomePageState extends State<HomePage> {
                             color: AppColors.lightGray,
                           ),
                           child: Icon(
-                            Icons.task_alt,
+                            CupertinoIcons.list_bullet,
                             size: 40,
                             color: AppColors.mediumGray,
                           ),
@@ -215,7 +210,7 @@ class _HomePageState extends State<HomePage> {
                               ),
                             );
                           },
-                          icon: const Icon(Icons.add),
+                          icon: const Icon(CupertinoIcons.add),
                           label: const Text('Create Goal'),
                         ),
                       ],
@@ -236,9 +231,9 @@ class _HomePageState extends State<HomePage> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(builder: (context) => const AddGoalPage()),
-          );
+          Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (context) => const AddGoalPage()));
         },
         icon: const Icon(Icons.add_outlined),
         label: const Text('New Goal'),
@@ -322,7 +317,7 @@ class _HomePageState extends State<HomePage> {
             context,
             label: 'Completed',
             value: '$completedToday',
-            icon: Icons.check_circle_outline,
+            icon: CupertinoIcons.check_mark,
             color: AppColors.success,
           ),
         ),
@@ -332,7 +327,7 @@ class _HomePageState extends State<HomePage> {
             context,
             label: 'Active',
             value: '$activeGoals',
-            icon: Icons.trending_up,
+            icon: CupertinoIcons.arrow_up_right,
             color: AppColors.primary,
           ),
         ),
@@ -351,9 +346,7 @@ class _HomePageState extends State<HomePage> {
       decoration: BoxDecoration(
         color: color.withOpacity(0.08),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: color.withOpacity(0.15),
-        ),
+        border: Border.all(color: color.withOpacity(0.15)),
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -370,10 +363,7 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           const SizedBox(height: 4),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          Text(label, style: Theme.of(context).textTheme.bodySmall),
         ],
       ),
     );
@@ -384,9 +374,7 @@ class _HomePageState extends State<HomePage> {
       decoration: BoxDecoration(
         color: AppColors.lightGray,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: AppColors.primary.withOpacity(0.1),
-        ),
+        border: Border.all(color: AppColors.primary.withOpacity(0.1)),
       ),
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -402,7 +390,7 @@ class _HomePageState extends State<HomePage> {
                   color: AppColors.primary.withOpacity(0.1),
                 ),
                 child: Icon(
-                  Icons.lightbulb_outline,
+                  CupertinoIcons.lightbulb,
                   color: AppColors.primary,
                   size: 18,
                 ),

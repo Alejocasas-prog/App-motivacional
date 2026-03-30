@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -25,9 +26,10 @@ class _SplashScreenState extends State<SplashScreen>
       vsync: this,
     );
 
-    _fadeAnimation = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: _fadeController, curve: Curves.easeIn),
-    );
+    _fadeAnimation = Tween<double>(
+      begin: 0,
+      end: 1,
+    ).animate(CurvedAnimation(parent: _fadeController, curve: Curves.easeIn));
 
     // Scale animation
     _scaleController = AnimationController(
@@ -70,10 +72,7 @@ class _SplashScreenState extends State<SplashScreen>
               gradient: LinearGradient(
                 begin: Alignment.topRight,
                 end: Alignment.bottomLeft,
-                colors: [
-                  Colors.white,
-                  Colors.blue.shade50,
-                ],
+                colors: [Colors.white, Colors.blue.shade50],
               ),
             ),
           ),
@@ -113,10 +112,7 @@ class _SplashScreenState extends State<SplashScreen>
                         gradient: LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [
-                            Colors.blue.shade400,
-                            Colors.blue.shade600,
-                          ],
+                          colors: [Colors.blue.shade400, Colors.blue.shade600],
                         ),
                         boxShadow: [
                           BoxShadow(
@@ -127,7 +123,7 @@ class _SplashScreenState extends State<SplashScreen>
                         ],
                       ),
                       child: const Icon(
-                        Icons.trending_up_rounded,
+                        CupertinoIcons.arrow_up_right,
                         color: Colors.white,
                         size: 40,
                       ),

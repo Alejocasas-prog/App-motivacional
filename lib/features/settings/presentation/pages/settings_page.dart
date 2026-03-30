@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:motivatinal_app/core/providers/theme_provider.dart';
 
@@ -20,12 +21,11 @@ class SettingsPage extends StatelessWidget {
                   children: [
                     Consumer<ThemeProvider>(
                       builder: (context, themeProvider, child) {
-                        final isDarkMode = themeProvider.themeMode == ThemeMode.dark;
+                        final isDarkMode =
+                            themeProvider.themeMode == ThemeMode.dark;
                         return ListTile(
                           leading: Icon(
-                            isDarkMode
-                                ? Icons.dark_mode
-                                : Icons.light_mode,
+                            isDarkMode ? Icons.dark_mode : Icons.light_mode,
                           ),
                           title: const Text('Modo oscuro'),
                           trailing: Switch(
@@ -49,10 +49,10 @@ class SettingsPage extends StatelessWidget {
                 child: Column(
                   children: [
                     ListTile(
-                      leading: const Icon(Icons.notifications),
+                      leading: const Icon(CupertinoIcons.bell),
                       title: const Text('Notificaciones'),
                       subtitle: const Text('Mantener habilitadas'),
-                      trailing: const Icon(Icons.arrow_forward),
+                      trailing: const Icon(CupertinoIcons.forward),
                       onTap: () {
                         // Navigate to notifications settings
                       },
@@ -71,15 +71,15 @@ class SettingsPage extends StatelessWidget {
                 child: Column(
                   children: [
                     ListTile(
-                      leading: const Icon(Icons.info),
+                      leading: const Icon(CupertinoIcons.info_circle),
                       title: const Text('Acerca de'),
                       subtitle: const Text('Versión 1.0.0'),
                     ),
                     const Divider(),
                     ListTile(
-                      leading: const Icon(Icons.code),
+                      leading: const Icon(CupertinoIcons.doc_text),
                       title: const Text('Términos y privacidad'),
-                      trailing: const Icon(Icons.arrow_forward),
+                      trailing: const Icon(CupertinoIcons.forward),
                       onTap: () {
                         // Show terms
                       },
@@ -97,7 +97,7 @@ class SettingsPage extends StatelessWidget {
               child: Card(
                 color: Colors.red.withOpacity(0.1),
                 child: ListTile(
-                  leading: const Icon(Icons.delete_forever, color: Colors.red),
+                  leading: const Icon(CupertinoIcons.trash, color: Colors.red),
                   title: const Text(
                     'Limpiar datos',
                     style: TextStyle(color: Colors.red),

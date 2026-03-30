@@ -56,9 +56,7 @@ class AppTheme {
       cardTheme: CardThemeData(
         color: AppColors.white,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         shadowColor: AppColors.black.withOpacity(0.08),
         margin: EdgeInsets.zero,
       ),
@@ -80,10 +78,7 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primary,
-          side: const BorderSide(
-            color: AppColors.primary,
-            width: 1.5,
-          ),
+          side: const BorderSide(color: AppColors.primary, width: 1.5),
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 24),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
@@ -165,32 +160,25 @@ class AppTheme {
         fillColor: AppColors.lightGray,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(
-            color: AppColors.lightGray,
-          ),
+          borderSide: const BorderSide(color: AppColors.lightGray),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(
-            color: AppColors.lightGray,
-          ),
+          borderSide: const BorderSide(color: AppColors.lightGray),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(
-            color: AppColors.primary,
-            width: 2,
-          ),
+          borderSide: const BorderSide(color: AppColors.primary, width: 2),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
         labelStyle: GoogleFonts.inter(
           color: AppColors.mediumGray,
           fontSize: 14,
         ),
-        hintStyle: GoogleFonts.inter(
-          color: AppColors.lightGray,
-          fontSize: 14,
-        ),
+        hintStyle: GoogleFonts.inter(color: AppColors.lightGray, fontSize: 14),
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.darkGray,
@@ -235,9 +223,7 @@ class AppTheme {
       cardTheme: CardThemeData(
         color: const Color(0xFF1E293B),
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         shadowColor: AppColors.black.withOpacity(0.3),
         margin: EdgeInsets.zero,
       ),
@@ -259,10 +245,7 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primary,
-          side: const BorderSide(
-            color: AppColors.primary,
-            width: 1.5,
-          ),
+          side: const BorderSide(color: AppColors.primary, width: 1.5),
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 24),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
@@ -344,32 +327,25 @@ class AppTheme {
         fillColor: const Color(0xFF334155),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(
-            color: Color(0xFF475569),
-          ),
+          borderSide: const BorderSide(color: Color(0xFF475569)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(
-            color: Color(0xFF475569),
-          ),
+          borderSide: const BorderSide(color: Color(0xFF475569)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(
-            color: AppColors.primary,
-            width: 2,
-          ),
+          borderSide: const BorderSide(color: AppColors.primary, width: 2),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
         labelStyle: GoogleFonts.inter(
           color: AppColors.mediumGray,
           fontSize: 14,
         ),
-        hintStyle: GoogleFonts.inter(
-          color: AppColors.mediumGray,
-          fontSize: 14,
-        ),
+        hintStyle: GoogleFonts.inter(color: AppColors.mediumGray, fontSize: 14),
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: const Color(0xFF2D3748),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:motivatinal_app/features/goals/domain/goal.dart';
 
 class GoalCard extends StatelessWidget {
@@ -93,7 +94,7 @@ class GoalCard extends StatelessWidget {
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.edit, size: 18),
+                            Icon(CupertinoIcons.pencil, size: 18),
                             SizedBox(width: 8),
                             Text('Editar'),
                           ],
@@ -104,7 +105,11 @@ class GoalCard extends StatelessWidget {
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.delete, size: 18, color: Colors.red),
+                            Icon(
+                              CupertinoIcons.trash,
+                              size: 18,
+                              color: Colors.red,
+                            ),
                             SizedBox(width: 8),
                             Text('Eliminar'),
                           ],
@@ -135,11 +140,7 @@ class GoalCard extends StatelessWidget {
               // Streak and completion info
               Row(
                 children: [
-                  Icon(
-                    Icons.local_fire_department,
-                    size: 18,
-                    color: Colors.orange,
-                  ),
+                  Icon(CupertinoIcons.flame, size: 18, color: Colors.orange),
                   const SizedBox(width: 4),
                   Text(
                     '${goal.currentStreak} días',
@@ -148,7 +149,11 @@ class GoalCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 16),
-                  Icon(Icons.check_circle, size: 18, color: Colors.green),
+                  Icon(
+                    CupertinoIcons.check_mark,
+                    size: 18,
+                    color: Colors.green,
+                  ),
                   const SizedBox(width: 4),
                   Text(
                     '${goal.completionCount} veces',
@@ -176,7 +181,9 @@ class GoalCard extends StatelessWidget {
                 child: ElevatedButton.icon(
                   onPressed: isCompletedToday ? null : onComplete,
                   icon: Icon(
-                    isCompletedToday ? Icons.check_circle : Icons.check,
+                    isCompletedToday
+                        ? CupertinoIcons.check_mark
+                        : CupertinoIcons.circle,
                   ),
                   label: Text(
                     isCompletedToday ? '✓ Completado hoy' : 'Marcar completado',

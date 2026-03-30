@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:motivatinal_app/features/goals/domain/goal.dart';
 import 'package:motivatinal_app/features/goals/presentation/providers/goals_provider.dart';
@@ -183,7 +184,7 @@ class _AddGoalPageState extends State<AddGoalPage> {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 IconButton(
-                  icon: const Icon(Icons.add),
+                  icon: const Icon(CupertinoIcons.add),
                   onPressed: () {
                     setState(() {
                       _notificationTimes.add('09:00');
@@ -204,7 +205,7 @@ class _AddGoalPageState extends State<AddGoalPage> {
                     Expanded(
                       child: Card(
                         child: ListTile(
-                          leading: const Icon(Icons.access_time),
+                          leading: const Icon(CupertinoIcons.clock),
                           title: Text(time),
                           onTap: () async {
                             final selected = await showTimePicker(
@@ -226,7 +227,7 @@ class _AddGoalPageState extends State<AddGoalPage> {
                     ),
                     if (_notificationTimes.length > 1)
                       IconButton(
-                        icon: const Icon(Icons.delete),
+                        icon: const Icon(CupertinoIcons.trash),
                         onPressed: () {
                           setState(() {
                             _notificationTimes.removeAt(index);
@@ -245,7 +246,7 @@ class _AddGoalPageState extends State<AddGoalPage> {
               width: double.infinity,
               child: FilledButton.icon(
                 onPressed: _saveGoal,
-                icon: const Icon(Icons.check),
+                icon: const Icon(CupertinoIcons.check_mark),
                 label: Text(isEditing ? 'Actualizar' : 'Crear'),
               ),
             ),

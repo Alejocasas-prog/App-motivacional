@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:motivatinal_app/core/theme/modern_app_theme.dart';
@@ -32,13 +33,10 @@ class _SettingsPageState extends State<SettingsPage> {
       appBar: AppBar(
         title: Text(
           'Settings',
-          style: GoogleFonts.poppins(
-            fontSize: 24,
-            fontWeight: FontWeight.w600,
-          ),
+          style: GoogleFonts.poppins(fontSize: 24, fontWeight: FontWeight.w600),
         ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_outlined),
+          icon: const Icon(CupertinoIcons.back),
           onPressed: () => Navigator.pop(context),
         ),
         elevation: 0,
@@ -76,9 +74,9 @@ class _SettingsPageState extends State<SettingsPage> {
       child: Text(
         title,
         style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: AppColors.primary,
-              fontWeight: FontWeight.w600,
-            ),
+          color: AppColors.primary,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }
@@ -106,10 +104,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     value: ThemeMode.light,
                     child: Text('Light'),
                   ),
-                  DropdownMenuItem(
-                    value: ThemeMode.dark,
-                    child: Text('Dark'),
-                  ),
+                  DropdownMenuItem(value: ThemeMode.dark, child: Text('Dark')),
                   DropdownMenuItem(
                     value: ThemeMode.system,
                     child: Text('System'),
@@ -120,7 +115,7 @@ class _SettingsPageState extends State<SettingsPage> {
             const Divider(height: 1),
             _buildSettingTile(
               context,
-              icon: Icons.text_fields_outlined,
+              icon: CupertinoIcons.textformat,
               title: 'Text Size',
               subtitle: 'Default - Adjust if needed',
               trailing: const Text('Default'),
@@ -135,7 +130,7 @@ class _SettingsPageState extends State<SettingsPage> {
     return Column(
       children: [
         _buildSwitchTile(
-          icon: Icons.notifications_outlined,
+          icon: CupertinoIcons.bell,
           title: 'Enable Notifications',
           subtitle: 'Receive daily motivation',
           value: _notificationsEnabled,
@@ -152,7 +147,7 @@ class _SettingsPageState extends State<SettingsPage> {
         if (_notificationsEnabled) ...[
           const Divider(height: 1),
           _buildSwitchTile(
-            icon: Icons.notifications_active_outlined,
+            icon: CupertinoIcons.bell_fill,
             title: 'Daily Reminder',
             subtitle: 'Get motivated every morning',
             value: _dailyReminder,
@@ -162,7 +157,7 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           const Divider(height: 1),
           _buildSwitchTile(
-            icon: Icons.volume_up_outlined,
+            icon: CupertinoIcons.volume_up,
             title: 'Sound',
             subtitle: 'Notification sound effects',
             value: _soundEnabled,
@@ -189,10 +184,7 @@ class _SettingsPageState extends State<SettingsPage> {
               color: AppColors.primary.withOpacity(0.1),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(
-              Icons.schedule_outlined,
-              color: AppColors.primary,
-            ),
+            child: Icon(Icons.schedule_outlined, color: AppColors.primary),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -216,9 +208,7 @@ class _SettingsPageState extends State<SettingsPage> {
             decoration: BoxDecoration(
               color: AppColors.lightGray,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(
-                color: AppColors.primary.withOpacity(0.2),
-              ),
+              border: Border.all(color: AppColors.primary.withOpacity(0.2)),
             ),
             child: GestureDetector(
               onTap: () async {
@@ -246,10 +236,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  const Icon(
-                    Icons.arrow_drop_down,
-                    color: AppColors.primary,
-                  ),
+                  const Icon(Icons.arrow_drop_down, color: AppColors.primary),
                 ],
               ),
             ),
@@ -264,7 +251,7 @@ class _SettingsPageState extends State<SettingsPage> {
       children: [
         _buildSettingTile(
           context,
-          icon: Icons.info_outlined,
+          icon: CupertinoIcons.info_circle,
           title: 'Version',
           subtitle: 'App Version',
           trailing: const Text('1.0.0'),
@@ -272,7 +259,7 @@ class _SettingsPageState extends State<SettingsPage> {
         const Divider(height: 1),
         _buildSettingTile(
           context,
-          icon: Icons.privacy_tip_outlined,
+          icon: CupertinoIcons.lock,
           title: 'Privacy Policy',
           subtitle: 'Learn about our policies',
           onTap: () {
@@ -287,7 +274,7 @@ class _SettingsPageState extends State<SettingsPage> {
         const Divider(height: 1),
         _buildSettingTile(
           context,
-          icon: Icons.description_outlined,
+          icon: CupertinoIcons.doc_text,
           title: 'Terms of Service',
           subtitle: 'Review our terms',
           onTap: () {
@@ -324,25 +311,16 @@ class _SettingsPageState extends State<SettingsPage> {
                 color: AppColors.primary.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(
-                icon,
-                color: AppColors.primary,
-              ),
+              child: Icon(icon, color: AppColors.primary),
             ),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
+                  Text(title, style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 4),
-                  Text(
-                    subtitle,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
+                  Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
                 ],
               ),
             ),
@@ -371,25 +349,16 @@ class _SettingsPageState extends State<SettingsPage> {
               color: AppColors.primary.withOpacity(0.1),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(
-              icon,
-              color: AppColors.primary,
-            ),
+            child: Icon(icon, color: AppColors.primary),
           ),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+                Text(title, style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 4),
-                Text(
-                  subtitle,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+                Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
               ],
             ),
           ),

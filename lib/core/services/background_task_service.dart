@@ -36,8 +36,9 @@ Future<void> _processNotifications() async {
         // Permitir un margen de 2 minutos
         if (_isTimeInRange(currentTime, notificationTime)) {
           // Generar mensaje dinámico
-          final message =
-              DynamicMotivationService.generateTimeBasedMessage(goal.category);
+          final message = DynamicMotivationService.generateTimeBasedMessage(
+            goal.category,
+          );
 
           // Enviar notificación
           await NotificationService.showNotification(
@@ -59,8 +60,7 @@ bool _isTimeInRange(String currentTime, String targetTime) {
     final current = currentTime.split(':');
     final target = targetTime.split(':');
 
-    final currentMinutes =
-        int.parse(current[0]) * 60 + int.parse(current[1]);
+    final currentMinutes = int.parse(current[0]) * 60 + int.parse(current[1]);
     final targetMinutes = int.parse(target[0]) * 60 + int.parse(target[1]);
 
     // Margin de 2 minutos
@@ -75,10 +75,7 @@ class BackgroundTaskService {
 
   /// Inicializar workmanager
   static Future<void> init() async {
-    await Workmanager().initialize(
-      callbackDispatcher,
-      isInDebugMode: false,
-    );
+    await Workmanager().initialize(callbackDispatcher, isInDebugMode: false);
   }
 
   /// Programar tareas periódicas de notificaciones

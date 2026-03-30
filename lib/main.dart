@@ -42,9 +42,7 @@ class MyApp extends StatelessWidget {
             darkTheme: AppTheme.darkTheme(),
             themeMode: themeProvider.themeMode,
             home: const SplashScreen(),
-            routes: {
-              '/home': (context) => const HomePage(),
-            },
+            routes: {'/home': (context) => const HomePage()},
             debugShowCheckedModeBanner: false,
           );
         },
