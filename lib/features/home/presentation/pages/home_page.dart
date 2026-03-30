@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:motivatinal_app/common/widgets/goal_card.dart';
-import 'package:motivatinal_app/common/widgets/motivational_banner.dart';
-import 'package:motivatinal_app/common/widgets/stat_card.dart';
-import 'package:motivatinal_app/core/constants/motivational_phrases.dart';
-import 'package:motivatinal_app/core/theme/app_theme.dart';
+import 'package:motivatinal_app/core/theme/modern_app_theme.dart';
+import 'package:motivatinal_app/core/services/dynamic_motivation_service.dart';
 import 'package:motivatinal_app/features/goals/presentation/providers/goals_provider.dart';
 import 'package:motivatinal_app/features/goals/presentation/pages/add_goal_page.dart';
 import 'package:motivatinal_app/features/goals/presentation/pages/goals_list_page.dart';
+import 'package:motivatinal_app/features/home/presentation/pages/settings_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -30,223 +30,400 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Mi Motivación'),
+        title: Text(
+          'Motivate',
+          style: GoogleFonts.poppins(
+            fontSize: 24,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
         elevation: 0,
         actions: [
           IconButton(
-            icon: const Icon(Icons.settings),
+            icon: const Icon(Icons.settings_outlined),
             onPressed: () {
-              // Navigate to settings
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (context) => const SettingsPage()),
+              );
             },
           ),
         ],
       ),
       body: Consumer<GoalsProvider>(
         builder: (context, goalsProvider, child) {
-          final completedTodayCount = goalsProvider.completedTodayCount;
-          final completionPercentage = goalsProvider.completionPercentage;
           final todayGoals = goalsProvider.activeGoals;
+          final completedToday = goalsProvider.completedTodayCount;
+          final completionPercentage = goalsProvider.completionPercentage;
 
-          return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Motivational banner
-                MotivationalBanner(
-                  title: MotivationalPhrases.getGreeting(),
-                  subtitle: completionPercentage > 0
-                      ? 'Ya completaste ${(completionPercentage * 100).toStringAsFixed(0)}% de tus objetivos de hoy'
-                      : 'Comenzar es el primer paso hacia el éxito',
-                  gradientColors: AppColors.primaryGradient,
-                  onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(MotivationalPhrases.getRandomPhrase()),
-                        duration: const Duration(seconds: 3),
-                      ),
-                    );
-                  },
-                ),
-                const SizedBox(height: 24),
-
-                // Statistics
-                Text('Hoy', style: Theme.of(context).textTheme.headlineSmall),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    StatCard(
-                      label: 'Completados',
-                      value: '$completedTodayCount/${goalsProvider.totalGoals}',
-                      icon: Icons.check_circle,
-                      color: Colors.green,
-                    ),
-                    const SizedBox(width: 12),
-                    StatCard(
-                      label: 'Activos',
-                      value: '${goalsProvider.activeGoals.length}',
-                      icon: Icons.emoji_events,
-                      color: const Color(0xFF6366F1),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-
-                // Today's goals
-                if (todayGoals.isNotEmpty) ...[
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          return CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Objetivos de hoy',
-                        style: Theme.of(context).textTheme.headlineSmall,
+                      // Daily Greeting Card
+                      _buildGreetingCard(
+                        context,
+                        completionPercentage,
+                        completedToday,
+                        todayGoals.length,
                       ),
-                      TextButton(
-                        onPressed: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (context) => const GoalsListPage(),
+                      const SizedBox(height: 28),
+
+                      // Stats Section
+                      _buildStatsSection(
+                        context,
+                        completedToday,
+                        todayGoals.length,
+                      ),
+                      const SizedBox(height: 28),
+
+                      // Daily Goals Header
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Today\'s Goals',
+                                style:
+                                    Theme.of(context).textTheme.headlineMedium,
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                'Focus on what matters most',
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                          if (todayGoals.isNotEmpty)
+                            TextButton.icon(
+                              onPressed: () {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        const GoalsListPage(),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.arrow_forward),
+                              label: const Text('All'),
+                              style: TextButton.styleFrom(
+                                foregroundColor: AppColors.primary,
+                              ),
                             ),
-                          );
-                        },
-                        child: const Text('Ver todos'),
+                        ],
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
-                  ...todayGoals
-                      .take(3)
-                      .map(
-                        (goal) => Padding(
+                ),
+              ),
+
+              // Goals List
+              if (todayGoals.isNotEmpty)
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                  sliver: SliverList(
+                    delegate: SliverChildBuilderDelegate(
+                      (context, index) {
+                        final goal = todayGoals[index];
+                        return Padding(
                           padding: const EdgeInsets.only(bottom: 12),
                           child: GoalCard(
                             goal: goal,
-                            onTap: () {
-                              // Show goal details
-                            },
+                            onTap: () {},
                             onComplete: () {
                               goalsProvider.completeGoal(goal.id);
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text(
-                                    '¡Excelente! ${goal.title} completado',
+                                  content: Row(
+                                    children: [
+                                      const Icon(
+                                        Icons.check_circle,
+                                        color: Colors.white,
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Text(
+                                          'Great! ${goal.title} completed.',
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                   duration: const Duration(seconds: 2),
                                 ),
                               );
                             },
                             onDelete: () {
-                              _showDeleteDialog(context, goal.title, () {
-                                goalsProvider.deleteGoal(goal.id);
-                              });
+                              goalsProvider.deleteGoal(goal.id);
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text('Goal removed: ${goal.title}'),
+                                  duration: const Duration(seconds: 1),
+                                ),
+                              );
                             },
-                            onEdit: () {
-                              // Navigate to edit goal
-                            },
+                            onEdit: () {},
                           ),
-                        ),
-                      ),
-                ] else ...[
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(32),
-                      child: Center(
-                        child: Column(
-                          children: [
-                            Icon(
-                              Icons.task_alt,
-                              size: 48,
-                              color: Colors.grey[400],
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              'No tienes objetivos aún',
-                              style: Theme.of(context).textTheme.titleLarge,
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'Crea tu primer objetivo y comienza tu transformación',
-                              style: Theme.of(context).textTheme.bodySmall,
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
-                        ),
-                      ),
+                        );
+                      },
+                      childCount: todayGoals.length,
                     ),
                   ),
-                ],
-
-                const SizedBox(height: 24),
-
-                // Motivational quote
-                Card(
+                )
+              else
+                SliverFillRemaining(
+                  hasScrollBody: false,
                   child: Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(24),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text(
-                          '💡 Frase del día',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.grey,
+                        Container(
+                          width: 80,
+                          height: 80,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.lightGray,
+                          ),
+                          child: Icon(
+                            Icons.task_alt,
+                            size: 40,
+                            color: AppColors.mediumGray,
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 16),
                         Text(
-                          MotivationalPhrases.getRandomPhrase(),
-                          style: Theme.of(context).textTheme.bodyLarge
-                              ?.copyWith(
-                                fontStyle: FontStyle.italic,
-                                height: 1.6,
+                          'No Goals Yet',
+                          style: Theme.of(context).textTheme.headlineSmall,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Create your first goal and start your journey toward success',
+                          style: Theme.of(context).textTheme.bodyMedium,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 24),
+                        FilledButton.icon(
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (context) => const AddGoalPage(),
                               ),
+                            );
+                          },
+                          icon: const Icon(Icons.add),
+                          label: const Text('Create Goal'),
                         ),
                       ],
                     ),
                   ),
                 ),
 
-                const SizedBox(height: 24),
-              ],
-            ),
+              // Motivational Quote at bottom
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                  child: _buildMotivationCard(context),
+                ),
+              ),
+            ],
           );
         },
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (context) => const AddGoalPage()));
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (context) => const AddGoalPage()),
+          );
         },
-        icon: const Icon(Icons.add),
-        label: const Text('Nuevo Objetivo'),
+        icon: const Icon(Icons.add_outlined),
+        label: const Text('New Goal'),
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
       ),
     );
   }
 
-  void _showDeleteDialog(
+  Widget _buildGreetingCard(
     BuildContext context,
-    String goalTitle,
-    VoidCallback onConfirm,
+    double completionPercentage,
+    int completedToday,
+    int totalToday,
   ) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Eliminar objetivo'),
-        content: Text('¿Deseas eliminar "$goalTitle"?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
+    return Container(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: AppColors.primaryGradient,
+        ),
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withOpacity(0.2),
+            blurRadius: 16,
+            offset: const Offset(0, 8),
           ),
-          ElevatedButton(
-            onPressed: () {
-              onConfirm();
-              Navigator.pop(context);
-            },
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-            child: const Text('Eliminar'),
+        ],
+      ),
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            DynamicMotivationService.generateGreeting(),
+            style: GoogleFonts.poppins(
+              color: Colors.white,
+              fontSize: 24,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            completionPercentage > 0
+                ? 'You\'ve completed ${(completionPercentage * 100).toStringAsFixed(0)}% of your goals'
+                : 'Every journey begins with a single step',
+            style: GoogleFonts.inter(
+              color: Colors.white.withOpacity(0.9),
+              fontSize: 14,
+              height: 1.5,
+            ),
+          ),
+          const SizedBox(height: 16),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: LinearProgressIndicator(
+              value: completionPercentage,
+              minHeight: 6,
+              backgroundColor: Colors.white.withOpacity(0.2),
+              valueColor: AlwaysStoppedAnimation<Color>(
+                Colors.white.withOpacity(0.9),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStatsSection(
+    BuildContext context,
+    int completedToday,
+    int activeGoals,
+  ) {
+    return Row(
+      children: [
+        Expanded(
+          child: _buildStatCard(
+            context,
+            label: 'Completed',
+            value: '$completedToday',
+            icon: Icons.check_circle_outline,
+            color: AppColors.success,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _buildStatCard(
+            context,
+            label: 'Active',
+            value: '$activeGoals',
+            icon: Icons.trending_up,
+            color: AppColors.primary,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildStatCard(
+    BuildContext context, {
+    required String label,
+    required String value,
+    required IconData icon,
+    required Color color,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: color.withOpacity(0.15),
+        ),
+      ),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: color, size: 28),
+          const SizedBox(height: 12),
+          Text(
+            value,
+            style: GoogleFonts.poppins(
+              fontSize: 28,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMotivationCard(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.lightGray,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: AppColors.primary.withOpacity(0.1),
+        ),
+      ),
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.primary.withOpacity(0.1),
+                ),
+                child: Icon(
+                  Icons.lightbulb_outline,
+                  color: AppColors.primary,
+                  size: 18,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                'Daily Insight',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(
+            DynamicMotivationService.getMicroMotivation(),
+            style: GoogleFonts.inter(
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              fontStyle: FontStyle.italic,
+              color: AppColors.mediumGray,
+              height: 1.6,
+            ),
           ),
         ],
       ),

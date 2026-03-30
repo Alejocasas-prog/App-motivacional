@@ -20,15 +20,16 @@ class SettingsPage extends StatelessWidget {
                   children: [
                     Consumer<ThemeProvider>(
                       builder: (context, themeProvider, child) {
+                        final isDarkMode = themeProvider.themeMode == ThemeMode.dark;
                         return ListTile(
                           leading: Icon(
-                            themeProvider.isDarkMode
+                            isDarkMode
                                 ? Icons.dark_mode
                                 : Icons.light_mode,
                           ),
                           title: const Text('Modo oscuro'),
                           trailing: Switch(
-                            value: themeProvider.isDarkMode,
+                            value: isDarkMode,
                             onChanged: (value) {
                               themeProvider.toggleTheme();
                             },

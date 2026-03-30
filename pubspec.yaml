@@ -54,6 +54,15 @@ dependencies:
   # UUID generation
   uuid: ^4.0.0
 
+  # Modern Typography
+  google_fonts: ^6.1.0
+
+  # Background tasks for real notifications
+  workmanager: ^0.5.2
+
+  # Animations
+  lottie: ^2.7.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
